@@ -1,0 +1,35 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# 템플릿 파일 (회사 내부 자료)
+backend/templates/*.pptx
+backend/templates/*.json
+extracted_templates/
+
+# 압축 파일 (원본)
+*.7z.*
+*.7z
+
+# 생성물
+*.pptx
+*.pdf
+
+# 환경변수
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 로그
+*.log
