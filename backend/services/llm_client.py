@@ -1,10 +1,11 @@
 import httpx
 import json
+import os
 
-LLM_BASE = "http://127.0.0.1:8089/v1"
-LLM_API_KEY = "a6ac8b6639000708f9c1f27958391fc2e0a3ba9549e8a879"
-LLM_MODEL = "gemma-4-31b-it"
-TIMEOUT = 60.0
+LLM_BASE  = os.getenv("LLM_BASE",    "http://127.0.0.1:8089/v1")
+LLM_API_KEY = os.getenv("LLM_API_KEY", "")
+LLM_MODEL = os.getenv("LLM_MODEL",   "")
+TIMEOUT   = float(os.getenv("LLM_TIMEOUT", "60"))
 
 REFINE_PROMPT = """아래 텍스트를 기업 보고서 문체로만 변환하세요.
 

@@ -23,9 +23,10 @@ extracted_templates/
 *.pptx
 *.pdf
 
-# 환경변수
+# 환경변수 (example 파일은 포함)
 .env
-.env.*
+.env.local
+.env.production
 
 # OS
 .DS_Store
