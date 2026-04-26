@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from routers import templates, generate, export
+from routers import templates, generate, export, upload
 
 app = FastAPI(title="PPT Generator API", version="0.1.0")
 
@@ -14,6 +14,7 @@ app.add_middleware(
 app.include_router(templates.router)
 app.include_router(generate.router)
 app.include_router(export.router)
+app.include_router(upload.router)
 
 
 @app.get("/health")

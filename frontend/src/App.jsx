@@ -5,6 +5,7 @@ import Toolbar from "./components/Toolbar";
 import SlidePanel from "./components/SlidePanel";
 import SlideCanvas from "./components/SlideCanvas";
 import EditPanel from "./components/EditPanel";
+import OutlineReviewModal from "./components/OutlineReviewModal";
 import "./App.css";
 
 // 슬라이드 데이터에 미리보기 메타 정보 병합
@@ -24,6 +25,7 @@ export default function App() {
   const [templates, setTemplates] = useState([]);
   const [templateDetail, setTemplateDetail] = useState(null);
   const [generating, setGenerating] = useState(false);
+  const [pendingOutline, setPendingOutline] = useState(null);
 
   useEffect(() => {
     fetchTemplates().then(setTemplates).catch(console.error);
@@ -64,6 +66,7 @@ export default function App() {
         templates={templates}
         onTemplateChange={handleTemplateChange}
         onSlidesLoaded={handleSlidesLoaded}
+        onOutlineReady={setPendingOutline}
       />
 
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
@@ -97,6 +100,14 @@ export default function App() {
           }
         />
       </div>
+      {pendingOutline && (
+        <OutlineReviewModal
+          outline={pendingOutline}
+          templateId={store.templateId}
+          onConfirm={(slides) => { handleSlidesLoaded(slides); setPendingOutline(null); }}
+          onClose={() => setPendingOutline(null)}
+        />
+      )}
     </div>
   );
 }

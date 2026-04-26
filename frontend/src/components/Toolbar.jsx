@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { generateStructure, exportPptx } from "../api/client";
+import UploadMenu from "./UploadMenu";
 
-export default function Toolbar({ slides, templateId, onSlidesLoaded, onTemplateChange, templates }) {
+export default function Toolbar({ slides, templateId, onSlidesLoaded, onTemplateChange, templates, onOutlineReady }) {
   const [rawText, setRawText] = useState("");
   const [showGenerate, setShowGenerate] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -64,6 +65,12 @@ export default function Toolbar({ slides, templateId, onSlidesLoaded, onTemplate
       >
         AI 자동 생성
       </button>
+
+      <UploadMenu
+        templateId={templateId}
+        onSlidesLoaded={onSlidesLoaded}
+        onOutlineReady={onOutlineReady}
+      />
 
       <div style={{ flex: 1 }} />
 

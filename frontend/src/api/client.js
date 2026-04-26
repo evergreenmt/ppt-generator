@@ -53,3 +53,66 @@ export async function exportPptx(presentation) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+// 주의: FormData 요청은 Content-Type 헤더를 브라우저에 맡겨야 함
+// 기존 req() 헬퍼 우회, fetch 직접 사용
+
+export async function uploadExcel(file, templateId, refineWithLlm = false) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("template_id", templateId);
+  formData.append("refine_with_llm", refineWithLlm);
+  const res = await fetch(`${BASE}/api/upload/excel`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+  return res.json();
+}
+
+export async function uploadDocumentOutline(file, templateId) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("template_id", templateId);
+  const res = await fetch(`${BASE}/api/upload/document/outline`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+  return res.json();
+}
+
+export async function uploadDocumentFill(templateId, outline) {
+  const res = await fetch(`${BASE}/api/upload/document/fill`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ template_id: templateId, outline }),
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+  return res.json();
+}
+
+export async function uploadPptxReformat(file, templateId, refineWithLlm = false) {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("template_id", templateId);
+  formData.append("refine_with_llm", refineWithLlm);
+  const res = await fetch(`${BASE}/api/upload/pptx-reformat`, {
+    method: "POST",
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.text();
+    throw new Error(err);
+  }
+  return res.json();
+}
